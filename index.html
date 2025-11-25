@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio | Alex Styles</title>
+    <!-- Tipografía: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <h1 class="brand">Alex Styles</h1>
+        <nav class="nav">
+          <a href="#about">About Me</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Sección: About Me -->
+      <section id="about" class="section">
+        <div class="container">
+          <h2>About Me</h2>
+          <p>
+            Hola, soy Alex Styles, diseñador gráfico. Me apasiona el branding,
+            la dirección de arte y el diseño de interfaces centradas en el
+            usuario.
+          </p>
+        </div>
+      </section>
+
+      <!-- Sección: Portfolio -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <h2>Portfolio</h2>
+          <div class="grid portfolio-grid">
+            <!-- Tarjetas de ejemplo (placeholders) -->
+            <article class="card">
+              <img src="https://picsum.photos/400/280?random=1" alt="Proyecto 1" />
+              <div class="card-body">
+                <h3>Proyecto 1</h3>
+                <p>Descripción breve del proyecto.</p>
+                <a class="btn" href="#" aria-label="Ver detalles del Proyecto 1">Ver más</a>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://picsum.photos/400/280?random=2" alt="Proyecto 2" />
+              <div class="card-body">
+                <h3>Proyecto 2</h3>
+                <p>Descripción breve del proyecto.</p>
+                <a class="btn" href="#" aria-label="Ver detalles del Proyecto 2">Ver más</a>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://picsum.photos/400/280?random=3" alt="Proyecto 3" />
+              <div class="card-body">
+                <h3>Proyecto 3</h3>
+                <p>Descripción breve del proyecto.</p>
+                <a class="btn" href="#" aria-label="Ver detalles del Proyecto 3">Ver más</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Contact -->
+      <section id="contact" class="section">
+        <div class="container">
+          <h2>Contact</h2>
+          <form class="contact-form" action="#" method="post" novalidate>
+            <div class="form-row">
+              <label for="name">Nombre</label>
+              <input id="name" name="name" type="text" placeholder="Tu nombre" />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="tu@email.com" />
+            </div>
+            <div class="form-row">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntame sobre tu proyecto"></textarea>
+            </div>
+            <button class="btn" type="submit">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Alex Styles. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Año dinámico simple (no crítico, solo conveniencia)
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>

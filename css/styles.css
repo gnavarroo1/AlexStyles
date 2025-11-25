@@ -1,0 +1,137 @@
+/* =====================================
+   AlexStyles - Base CSS (Actividad 1)
+   - Tipografía y paleta
+   - Layout básico con Grid/Flex
+   - Transiciones y animaciones sutiles
+   ===================================== */
+
+/* Paleta y tokens de diseño */
+:root {
+  --color-bg: #0f172a;         /* Fondo principal (gris-azul oscuro) */
+  --color-surface: #111827;    /* Superficie (cards/nav) */
+  --color-text: #e5e7eb;       /* Texto principal (gris claro) */
+  --color-muted: #94a3b8;      /* Texto secundario */
+  --color-primary: #3b82f6;    /* Azul primario */
+  --color-accent: #f59e0b;     /* Dorado/acento */
+
+  --radius: 12px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.25);
+
+  --container: 1120px;
+}
+
+/* Reset/normalización ligera */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-bg) 0%, #0b1224 100%);
+}
+
+img { max-width: 100%; display: block; border-radius: calc(var(--radius) - 6px); }
+a { color: var(--color-primary); text-decoration: none; transition: color .25s ease; }
+a:hover { color: #60a5fa; }
+
+/* Contenedor general */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header y navegación */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.header-content {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 72px;
+}
+.brand {
+  font-weight: 700; letter-spacing: 0.8px; margin: 0;
+}
+.nav { display: flex; gap: 18px; }
+.nav a { padding: 10px 14px; border-radius: 8px; }
+.nav a:hover { background: rgba(59, 130, 246, 0.12); }
+
+/* Secciones */
+.section { padding: 64px 0; }
+.section h2 { margin-top: 0; font-weight: 700; letter-spacing: 0.5px; }
+.section p { color: var(--color-muted); }
+
+/* Grid de portfolio */
+.grid { display: grid; gap: 20px; }
+.portfolio-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: fadeIn .6s ease both;
+}
+.card-body { padding: 16px; }
+.card h3 { margin: 0 0 8px; }
+.card p { margin: 0 0 14px; color: var(--color-muted); }
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn:active { transform: translateY(0); }
+
+/* Formulario de contacto */
+.contact-form { display: grid; gap: 14px; max-width: 680px; }
+.form-row { display: grid; gap: 6px; }
+.form-row label { font-weight: 600; }
+.form-row input, .form-row textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.form-row input:focus, .form-row textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.20);
+}
+
+/* Footer */
+.site-footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 0; }
+.site-footer p { margin: 0; color: var(--color-muted); }
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividad básica (se ampliará en Actividad 2) */
+@media (max-width: 1024px) {
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .header-content { flex-direction: column; gap: 10px; padding: 10px 0; }
+  .nav { flex-wrap: wrap; justify-content: center; }
+  .section { padding: 40px 0; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
